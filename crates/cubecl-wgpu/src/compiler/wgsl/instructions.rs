@@ -679,9 +679,9 @@ impl Display for Instruction {
                 writeln!(f, "{out} = tan({input});")
             }
             Instruction::Tanh { input, out } => {
-                #[cfg(target_os = "macos")]
+                #[cfg(any(target_os = "macos", target_os = "ios"))]
                 let result = super::call_safe_tanh(f, input, out);
-                #[cfg(not(target_os = "macos"))]
+                #[cfg(not(any(target_os = "macos", target_os = "ios")))]
                 let result = {
                     let out = out.fmt_left();
                     writeln!(f, "{out} = tanh({input});")

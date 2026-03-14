@@ -5,7 +5,7 @@ fn main() {
     // Setup cfg aliases
     cfg_aliases! {
         exclusive_memory_only: { any(feature = "exclusive-memory-only", target_family = "wasm") },
-        apple_silicon: { all(target_os = "macos", target_arch = "aarch64") },
+        apple_silicon: { all(any(target_os = "macos", target_os = "ios"), target_arch = "aarch64") },
     }
 
     // Automatically enable spirv-dump if an output path is set

@@ -91,7 +91,7 @@ impl GraphicsApi for AutoGraphicsApi {
         cfg_if::cfg_if! {
             if #[cfg(target_family = "wasm")] {
                 wgpu::Backend::BrowserWebGpu
-            } else if #[cfg(target_os = "macos")] {
+            } else if #[cfg(any(target_os = "macos", target_os = "ios"))] {
                  wgpu::Backend::Metal
             } else {
                 wgpu::Backend::Vulkan
